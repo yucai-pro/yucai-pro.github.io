@@ -1,21 +1,51 @@
 * { box-sizing: border-box; }
 :root {
+  color-scheme: light;
+  --page: #fff;
+  --hover: #97392b;
+  --code: #223836;
+  --code-bg: #eff4f2;
   --ink: #202124;
   --accent: #00685d;
   --muted: #52565c;
   --rule: #dedfe1;
   --serif: Georgia, "Times New Roman", serif;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #191b1c;
+  --ink: #f0f0ee;
+  --accent: #86d8c8;
+  --muted: #bec4c6;
+  --rule: #404547;
+  --hover: #ffb59f;
+  --code: #e3efeb;
+  --code-bg: #252a2a;
+}
 body {
   margin: 0 auto;
   width: min(100% - 64px, 760px);
   color: var(--ink);
-  background: white;
+  background: var(--page);
   font: 17px/1.6 var(--serif);
 }
 a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-a:hover { color: #97392b; text-decoration: underline; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+a:hover { color: var(--hover); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-toggle {
+  float: right;
+  width: 40px;
+  height: 40px;
+  margin-right: -10px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--accent); background: var(--code-bg); }
+.theme-toggle svg { display: block; margin: auto; }
+header .theme-toggle { margin-top: -6px; }
 .links, footer { display: flex; align-items: center; flex-wrap: wrap; }
 header, footer { justify-content: space-between; gap: 12px; }
 header { padding: 23px 0; border-bottom: 1px solid var(--rule); }
@@ -42,7 +72,7 @@ footer { margin: 50px 0 24px; padding-top: 20px; border-top: 1px solid var(--rul
 .authors { margin: 14px 0 2px; }
 .paper h2 { margin: 26px 0 10px; font-size: 25px; }
 .abstract { font: 18px/1.55 var(--serif); }
-pre { margin: 0 0 12px; padding: 18px; color: #223836; background: #eff4f2; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.55 var(--serif); }
+pre { margin: 0 0 12px; padding: 18px; color: var(--code); background: var(--code-bg); white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.55 var(--serif); }
 pre code { font: inherit; }
 @media (max-width: 660px) {
   body { width: calc(100% - 40px); }
