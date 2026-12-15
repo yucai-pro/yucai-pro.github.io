@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+:root {
+  --ink: #202124;
+  --accent: #00685d;
+  --muted: #52565c;
+  --rule: #dedfe1;
+  --serif: Georgia, "Times New Roman", serif;
+}
+body {
+  margin: 0 auto;
+  width: min(100% - 64px, 760px);
+  color: var(--ink);
+  background: white;
+  font: 17px/1.6 var(--serif);
+}
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { color: #97392b; text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.links, footer { display: flex; align-items: center; flex-wrap: wrap; }
+header, footer { justify-content: space-between; gap: 12px; }
+header { padding: 23px 0; border-bottom: 1px solid var(--rule); }
+h3 a, footer a { text-decoration: none; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: normal; text-wrap: pretty; }
+.directory { padding: 64px 0; }
+.directory h1 { font-size: 36px; line-height: 1.2; }
+.affiliation { margin: 5px 0 42px; color: var(--muted); }
+h2 { font-size: 29px; line-height: 1.25; }
+#publications h2 { font-size: 24px; padding-bottom: 9px; border-bottom: 1px solid var(--rule); }
+.entry { padding-top: 20px; }
+.entry .links { margin-top: 8px; }
+.label, .byline, footer { color: var(--muted); }
+.label { font-size: 15px; }
+.label span { padding: 0 4px; }
+h3 { font: bold 20px/1.4 var(--serif); margin-bottom: 7px; }
+h3 span { display: block; }
+.byline { font-size: 16px; }
+.links { gap: 8px 22px; margin-top: 15px; font-size: 16px; font-weight: 500; }
+footer { margin: 50px 0 24px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; }
+.paper { max-width: 780px; margin: 38px auto 0; }
+.paper h1 { font-size: 35px; line-height: 1.2; }
+.authors { margin: 14px 0 2px; }
+.paper h2 { margin: 26px 0 10px; font-size: 25px; }
+.abstract { font: 18px/1.55 var(--serif); }
+pre { margin: 0 0 12px; padding: 18px; color: #223836; background: #eff4f2; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.55 var(--serif); }
+pre code { font: inherit; }
+@media (max-width: 660px) {
+  body { width: calc(100% - 40px); }
+  header { padding: 17px 0; }
+  .directory { padding: 32px 0; }
+  .affiliation { margin-bottom: 32px; }
+  h3 { font-size: 19px; }
+  .links { gap: 10px 17px; }
+  .paper { margin-top: 24px; }
+  .paper h1 { font-size: 27px; }
+  .paper .links { font-size: 15px; overflow-wrap: anywhere; }
+  footer { margin-top: 28px; }
+}
